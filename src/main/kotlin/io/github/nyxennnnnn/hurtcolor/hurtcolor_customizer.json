@@ -16,7 +16,7 @@ data class TintConfig(
 
 object TintConfigManager {
     private val gson = GsonBuilder().setPrettyPrinting().create()
-    private val file = File(FabricLoader.getInstance().configDir.toFile(), "damagetint.json")
+    private val file = File(FabricLoader.getInstance().configDir.toFile(), "hurtcolor_customizer.json")
 
     @JvmStatic
     var config = TintConfig()
