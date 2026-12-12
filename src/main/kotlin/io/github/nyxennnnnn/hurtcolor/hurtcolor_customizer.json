@@ -1,4 +1,4 @@
-io.github.nyxennnnnn.hurtcolor
+package io.github.nyxennnnnn.hurtcolor
 
 import com.google.gson.GsonBuilder
 import net.fabricmc.loader.api.FabricLoader
