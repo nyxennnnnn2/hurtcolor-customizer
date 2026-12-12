@@ -1,0 +1,36 @@
+io.github.nyxennnnnn.hurtcolor
+
+import com.google.gson.GsonBuilder
+import net.fabricmc.loader.api.FabricLoader
+import java.io.File
+
+data class TintConfig(
+    var enabled: Boolean = true,
+    var red: Float = 1.0f,
+    var green: Float = 0.0f,
+    var blue: Float = 0.0f,
+    var opacity: Float = 0.3f,
+    var tintSelf: Boolean = true,
+    var tintArmor: Boolean = true,
+)
+
+object TintConfigManager {
+    private val gson = GsonBuilder().setPrettyPrinting().create()
+    private val file = File(FabricLoader.getInstance().configDir.toFile(), "damagetint.json")
+
+    @JvmStatic
+    var config = TintConfig()
+        private set
+
+    fun load() {
+        if (!file.exists()) { save(); return }
+        runCatching {
+            config = gson.fromJson(file.readText(), TintConfig::class.java) ?: TintConfig()
+        }.onFailure { save() }
+    }
+
+    fun save() {
+        file.parentFile.mkdirs()
+        file.writeText(gson.toJson(config))
+    }
+}
